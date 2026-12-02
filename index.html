@@ -753,6 +753,7 @@ document.getElementById('lista-campeones').innerHTML = campeones.map((c, i) => `
   </div>`).join('');
 
 // Tabla histórica
+tablaHistorica.sort((a, b) => b.pts !== a.pts ? b.pts - a.pts : b.g - a.g);
 document.querySelector('#tabla-historica tbody').innerHTML = tablaHistorica.map((j, i) => `
   <tr${i===0?' class="lider"':''}>
     <td><span class="jugador-cell"><span class="pos-num">${i+1}</span><span class="equipo-nombre">${j.nombre}</span></span></td>
